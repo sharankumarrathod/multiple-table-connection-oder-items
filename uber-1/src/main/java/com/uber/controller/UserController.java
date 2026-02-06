@@ -28,6 +28,7 @@ public class UserController {
 		
 		String userId =userservice.userCreating(userpojo);
 		
+		System.out.println();
 		return "user Created success"+userId;
 	}
 	
