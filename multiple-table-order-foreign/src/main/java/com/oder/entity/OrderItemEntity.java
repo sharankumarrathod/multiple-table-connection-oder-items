@@ -27,7 +27,7 @@ public class OrderItemEntity {
 	@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "OderId")
 	@JsonIgnore
-    private OrderEntity order;
+    private OrderEntity orderentity;
 
 
 	public int getId() {
@@ -71,12 +71,22 @@ public class OrderItemEntity {
 
 
 	public OrderEntity getOrder() {
-		return order;
+		return orderentity;
 	}
 
 
 	public void setOrder(OrderEntity order) {
-		this.order = order;
+		this.orderentity = order;
+	}
+
+
+	public OrderEntity getOrderentity() {
+		return orderentity;
+	}
+
+
+	public void setOrderentity(OrderEntity orderentity) {
+		this.orderentity = orderentity;
 	}
 	
 

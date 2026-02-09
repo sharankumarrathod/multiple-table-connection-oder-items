@@ -20,18 +20,31 @@ public class OrderEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int OderId;
 	
-	private String oderStatus;
+	private String oderStatus;// "created" -->from postman direct to request body
 	
-	@OneToMany(mappedBy = "order", 
+	
+	
+	
+	
+	@OneToMany(mappedBy = "order",  // this is foreign key for next table to OrderItemEntity
              cascade = CascadeType.ALL, 
              orphanRemoval = true,
              fetch = FetchType.LAZY)
   private List<OrderItemEntity> items = new ArrayList<>();
+	
+	//example OrderItemEntity em1= new OrderItemEntity("lapto",1256,1,1);
 
+	
+	//item.add();
+	
+	
+	
+	
+	
   // helper method
-  public void addItem(OrderItemEntity item) {
-      items.add(item);
-      item.setOrder(this);
+  public void addItem(OrderItemEntity orderitementity) {
+      items.add(orderitementity);		
+      orderitementity.setOrder(this);
   }
 
   public int getOderId() {
